@@ -10,3 +10,5 @@
 - /token : holder plan
 
 API: OpenAI format at /v1/chat/completions, Anthropic format at /v1/messages, models at /v1/models, MCP at /mcp. Make a key with POST /api/keys.
+
+Source code (MIT): https://github.com/veilgecko/veilgecko
