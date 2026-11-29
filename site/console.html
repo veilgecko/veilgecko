@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console · Veilgecko</title>
+<meta name="description" content="Make a Veilgecko API key. Calls in the OpenAI or Anthropic format are veiled before they reach the model.">
+<link rel="icon" href="mark.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veilgecko"><meta property="og:title" content="Console · Veilgecko"><meta property="og:description" content="Make a Veilgecko API key. Calls in the OpenAI or Anthropic format are veiled before they reach the model.">
+<meta property="og:image" content="https://veilgecko.xyz/og-veilgecko.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Console · Veilgecko"><meta name="twitter:description" content="Make a Veilgecko API key. Calls in the OpenAI or Anthropic format are veiled before they reach the model."><meta name="twitter:image" content="https://veilgecko.xyz/og-veilgecko.png">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="mark.svg" alt="">veilgecko</a>
+  <nav><a href="app.html">Shield app</a><a href="console.html" aria-current=page>Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html">Docs</a></nav>
+  <div class="right"><span class="btn" data-ca aria-disabled="true">CA coming soon</span><a class="btn go" href="app.html">Open the app</a></div>
+</header>
+<nav class="sub"><a href="app.html">Shield app</a><a href="console.html" aria-current=page>Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html">Docs</a></nav>
+<main class="inner">
+<div class="pagehead"><canvas class="vx headart" data-scene="code" aria-hidden="true"></canvas><div class="eyebrow" style="--c:var(--orange)"><i></i>Console <span>API keys</span></div><h1>One key, <span class="c-orange">veiled</span> on the way</h1><p class="lede">Calls in the OpenAI format, the Anthropic format or over MCP. Known details are swapped for placeholders before the model sees them.</p></div><section class="narrow">
+<div class="limits" style="border-top:1px solid var(--line)"><b>Read this first:</b> with the API, your text reaches our server as you wrote it and is veiled there, before the model. In the web app it is veiled in your browser. If a value must not leave your device, use the web app, or veil it yourself with shield.js.</div>
+<div class="check" style="--c:var(--orange)"><div class="label"><i></i>Your key</div><h3>Make a key</h3><p>No account needed. Up to 5 new keys a day. A key adds no asks: calls share your visitor allowance, or your wallet's plan if you made the key while signed in as a holder.</p>
+<div class="keyline"><code id="k-val"></code><button class="btn go" id="k-new">Make a new key</button><button class="btn" id="k-show">Show</button><button class="btn" id="k-copy">Copy</button><button class="btn" id="k-forget">Forget</button><button class="btn" id="k-revoke">Revoke</button></div>
+<input id="k-paste" placeholder="Or paste a key you already have" aria-label="Paste a key" spellcheck="false" autocomplete="off"><div id="k-msg" class="result"></div><p class="found" id="k-quota"></p></div>
+<div class="check" style="--c:var(--violet)"><div class="label"><i></i>Playground</div><h3>Send a real call</h3><p>Uses one ask. The proof below the reply shows what this server forwarded to the model.</p>
+<textarea id="t-in" maxlength="2000" aria-label="Prompt">Write one short line to veilgecko@example.com saying the order shipped. Their phone is +1 415 555 0136.</textarea>
+<div class="keyline"><select id="t-model" aria-label="Model"><option value="auto">auto</option><option>llama-3.3-70b</option><option>llama-3.1-8b</option></select><button class="btn go" id="t-send">Send with my key</button></div>
+<pre id="t-reply"></pre><pre id="t-sent"></pre></div>
+<div class="check" style="--c:var(--teal)"><div class="label"><i></i>Connect</div><h3>Use it from your own tools</h3><div class="pills left" id="snips"><button data-s="curl" aria-selected="true">curl</button><button data-s="openai">OpenAI SDK</button><button data-s="anthropic">Anthropic SDK</button><button data-s="mcp">MCP</button></div><pre class="code" id="snip"></pre><p>Text only. No images, files or tool calling. Up to 20 messages and 9000 characters a request, 500 output tokens a reply. With streaming on, the reply is sent once it is complete.</p></div>
+</section><section><h3 class="vh" style="text-align:center">Calls made with this key</h3><p class="small" style="text-align:center">Last 50, kept up to 7 days. No message text is recorded.</p><div class="calls"><table><thead><tr><th>Time (UTC)</th><th>Front door</th><th>Model</th><th>Result</th><th>Veiled</th><th>Tokens in + out · id</th></tr></thead><tbody id="calls"></tbody></table></div></section>
+</main>
+<footer class="big-foot">
+  <div class="foot-cols">
+    <div><span class="brand"><img src="mark.svg" alt="">veilgecko</span><p>Veilgecko veils the details in your question before it goes to an AI model.</p><p><a data-pons hidden target="_blank" rel="noopener">Pons ↗</a> <a data-x hidden target="_blank" rel="noopener">X ↗</a></p></div>
+    <div><h5>Product</h5><a href="app.html">Shield app</a><a href="console.html">Console and API</a><a href="/#shield">Try the Shield</a><a href="stats.html">Stats</a></div>
+    <div><h5>Learn</h5><a href="docs.html">Docs</a><a href="verify.html">Verify</a><a href="token.html">Token</a></div>
+    <div><h5>Identity</h5><dl><div><dt>category</dt><dd>privacy tool for AI</dd></div><div><dt>chain</dt><dd>Robinhood Chain</dd></div></dl></div>
+  </div>
+  <canvas class="vx foot-art" data-scene="footer" aria-hidden="true"></canvas>
+  <div class="foot-end"><span>© 2026 Veilgecko</span><span>Community token, no promise of profit.</span></div>
+</footer>
+<script src="config.js"></script><script src="common.js"></script><script src="console.js"></script><script src="vox.js"></script><script src="scenes.js"></script>
+</body>
+</html>

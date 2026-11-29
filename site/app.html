@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shield app · Veilgecko</title>
+<meta name="description" content="Veil your details in the browser, then ask an AI model with the veiled text.">
+<link rel="icon" href="mark.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veilgecko"><meta property="og:title" content="Shield app · Veilgecko"><meta property="og:description" content="Veil your details in the browser, then ask an AI model with the veiled text.">
+<meta property="og:image" content="https://veilgecko.xyz/og-veilgecko.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Shield app · Veilgecko"><meta name="twitter:description" content="Veil your details in the browser, then ask an AI model with the veiled text."><meta name="twitter:image" content="https://veilgecko.xyz/og-veilgecko.png">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="mark.svg" alt="">veilgecko</a>
+  <nav><a href="app.html" aria-current=page>Shield app</a><a href="console.html">Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html">Docs</a></nav>
+  <div class="right"><span class="btn" data-ca aria-disabled="true">CA coming soon</span><a class="btn go" href="app.html">Open the app</a></div>
+</header>
+<nav class="sub"><a href="app.html" aria-current=page>Shield app</a><a href="console.html">Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html">Docs</a></nav>
+<main class="inner">
+<div class="pagehead"><canvas class="vx headart" data-scene="step2" aria-hidden="true"></canvas><div class="eyebrow" style="--c:var(--lime)"><i></i>App <span>veil, then ask</span></div><h1>Ask the AI, <span class="c-lime">keep your details</span></h1><p class="lede">Your real values stay in this tab. The model receives placeholders.</p></div>
+<div class="appwrap">
+  <aside class="side">
+    <div class="label" style="--c:var(--lime)"><i></i><span id="who">Visitor</span></div>
+    <p id="meter" class="found"></p>
+    <p id="plan" class="small"></p>
+    <button class="btn" id="signin">Sign in with wallet</button>
+    <button class="btn" id="clear">New chat</button>
+    <p class="small"><b>The Shield does not find</b> names, street addresses, or anything that needs context. Read “Exactly this will be sent” before you send.</p>
+  </aside>
+  <div class="chat">
+    <div id="log" aria-live="polite"></div>
+    <div class="box">
+      <textarea id="q" maxlength="2000" placeholder="Ask anything. Try: draft a reply to veilgecko@example.com" aria-label="Your question"></textarea>
+      <div class="out" id="pre"></div>
+      <div class="bar"><span class="found">Replies come from an open model on Cloudflare Workers AI and can be wrong.</span><span class="grow"></span><button class="btn go" id="send">Veil and send</button></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="big-foot">
+  <div class="foot-cols">
+    <div><span class="brand"><img src="mark.svg" alt="">veilgecko</span><p>Veilgecko veils the details in your question before it goes to an AI model.</p><p><a data-pons hidden target="_blank" rel="noopener">Pons ↗</a> <a data-x hidden target="_blank" rel="noopener">X ↗</a></p></div>
+    <div><h5>Product</h5><a href="app.html">Shield app</a><a href="console.html">Console and API</a><a href="/#shield">Try the Shield</a><a href="stats.html">Stats</a></div>
+    <div><h5>Learn</h5><a href="docs.html">Docs</a><a href="verify.html">Verify</a><a href="token.html">Token</a></div>
+    <div><h5>Identity</h5><dl><div><dt>category</dt><dd>privacy tool for AI</dd></div><div><dt>chain</dt><dd>Robinhood Chain</dd></div></dl></div>
+  </div>
+  <canvas class="vx foot-art" data-scene="footer" aria-hidden="true"></canvas>
+  <div class="foot-end"><span>© 2026 Veilgecko</span><span>Community token, no promise of profit.</span></div>
+</footer>
+<script src="config.js"></script><script src="common.js"></script><script src="shield.js"></script><script src="app.js"></script><script src="vox.js"></script><script src="scenes.js"></script>
+</body>
+</html>

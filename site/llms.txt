@@ -1,0 +1,12 @@
+# Veilgecko
+
+> Swaps emails, phone numbers, card numbers, API keys and wallet addresses for placeholders before a question reaches an AI model. Web app (veiled in the browser), and an API and MCP server (veiled on the server). Open Llama models on Cloudflare Workers AI. It does not detect names or street addresses.
+
+- /app : web chat
+- /console : API keys, playground, call records
+- /verify : checks you can run, including node scripts
+- /docs : what is veiled, what is stored, endpoints and limits
+- /stats : live counters
+- /token : holder plan
+
+API: OpenAI format at /v1/chat/completions, Anthropic format at /v1/messages, models at /v1/models, MCP at /mcp. Make a key with POST /api/keys.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · Veilgecko</title>
+<meta name="description" content="How the Shield works, what is stored, and the public endpoints.">
+<link rel="icon" href="mark.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veilgecko"><meta property="og:title" content="Docs · Veilgecko"><meta property="og:description" content="How the Shield works, what is stored, and the public endpoints.">
+<meta property="og:image" content="https://veilgecko.xyz/og-veilgecko.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Docs · Veilgecko"><meta name="twitter:description" content="How the Shield works, what is stored, and the public endpoints."><meta name="twitter:image" content="https://veilgecko.xyz/og-veilgecko.png">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="mark.svg" alt="">veilgecko</a>
+  <nav><a href="app.html">Shield app</a><a href="console.html">Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html" aria-current=page>Docs</a></nav>
+  <div class="right"><span class="btn" data-ca aria-disabled="true">CA coming soon</span><a class="btn go" href="app.html">Open the app</a></div>
+</header>
+<nav class="sub"><a href="app.html">Shield app</a><a href="console.html">Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html" aria-current=page>Docs</a></nav>
+<main class="inner">
+<div class="pagehead"><canvas class="vx headart" data-scene="rail" aria-hidden="true"></canvas><div class="eyebrow" style="--c:var(--violet)"><i></i>Docs <span>short and plain</span></div><h1>How <span class="c-violet">Veilgecko</span> works</h1><p class="lede">What is veiled, what is stored, and the endpoints you can call.</p></div><section class="narrow prose">
+<h3>What the Shield veils</h3><table><tr><th>Placeholder</th><th>What counts</th></tr>
+<tr><td>[EMAIL_1]</td><td>name@domain.tld</td></tr><tr><td>[PHONE_1]</td><td>+ and a country code, (555) 123-4567, 555-123-4567, or an Indonesian 08… number</td></tr><tr><td>[CARD_1]</td><td>13 to 19 digits that start like a card and pass the card checksum</td></tr><tr><td>[SECRET_1]</td><td>API keys in known formats such as sk-, ghp_, AKIA and AIza, private key blocks, and 64-character hex strings</td></tr><tr><td>[WALLET_1]</td><td>0x followed by 40 hex characters, and bc1 addresses</td></tr></table>
+<p>A 64-character hex string may also be a transaction hash. It is veiled to be safe. The same value keeps the same placeholder for the whole chat.</p>
+<h3>What is sent and stored</h3><table><tr><th>Data</th><th>Where it goes</th></tr>
+<tr><td>Real values</td><td>Stay in your browser tab. Closing or reloading the tab erases the chat.</td></tr><tr><td>Veiled question and replies</td><td>Sent to our server and to the model on Cloudflare Workers AI. Our code does not write them down.</td></tr><tr><td>API keys</td><td>Only a hash of each key, its first characters, the linked wallet if any, and when it was made.</td></tr><tr><td>API call records</td><td>Time, front door, model, result, counts of veiled details, token counts and a SHA-256 hash of the veiled messages. No text. Deleted after about 7 days, when a later call is recorded.</td></tr><tr><td>Counters</td><td>Per day: asks per holder wallet. Visitors and wallets on Free are counted together as a hash of IP address, date and a server secret.</td></tr><tr><td>Sign-in</td><td>A one-time message is stored until it is used. It stops working after 10 minutes, and expired ones are deleted at the next sign-in request. The session stays in your tab and lasts up to 7 days.</td></tr></table>
+<h3>What every API reply tells you</h3><table><tr><th>Where</th><th>What</th></tr><tr><td>x-request-id header</td><td>The id of the call, also in your key's records.</td></tr><tr><td>veilgecko-shield header</td><td>Counts of what was swapped, such as email=1,card=1, or none.</td></tr><tr><td>veilgecko-model header</td><td>The model that answered.</td></tr><tr><td>veilgecko field (not in streams)</td><td>sent_to_model, sent_sha256, reply_before_restore and the counts. The model also gets this fixed system line before your messages: “You are a helpful assistant. Some details in the user message were replaced with placeholders…”, which asks it to copy placeholders exactly and never guess a value.</td></tr></table>
+<h3>API limits</h3><p>Text only. No images, files or tool calling. Up to 20 messages and 9000 characters a request, 500 output tokens a reply. A streamed reply is sent in one piece after it is complete. Each answered call uses one ask. All callers share one daily AI allowance.</p>
+<h3>What reaches who</h3><p>With the API and MCP, your text reaches our server unveiled and is veiled there. The model receives the veiled messages from our server. Our code does not pass your IP address, key or wallet to the model call. Cloudflare hosts both the server and the models and handles traffic under its own policy.</p>
+<h3>Endpoints</h3><table><tr><th>Call</th><th>What it does</th></tr>
+<tr><td>POST /v1/chat/completions</td><td>OpenAI format, with a key. Every message is veiled before the model, and placeholders in the reply are restored.</td></tr><tr><td>POST /v1/messages</td><td>Anthropic format, with a key (Authorization or x-api-key). Same Shield. The format is Anthropic's; the models are open Llama models.</td></tr><tr><td>GET /v1/models</td><td>llama-3.3-70b and llama-3.1-8b. "auto" picks the larger one and falls back to the smaller when the daily allowance runs low or the larger does not answer. Every reply names the model that answered.</td></tr><tr><td>POST /mcp</td><td>MCP over streamable HTTP. Tools: ask_veiled (needs a key), veil_text, list_models.</td></tr><tr><td>POST /api/keys</td><td>Makes a key. Shown once.</td></tr><tr><td>GET or DELETE /api/key</td><td>With a key: its quota and last 50 calls, or revoke it.</td></tr><tr><td>POST /api/ask</td><td>{"messages":[{"role":"user","content":"…"}]}. Text with a detail the Shield knows is refused with 422.</td></tr><tr><td>GET /api/tier?address=0x…</td><td>Plan and the balanceOf call behind it</td></tr><tr><td>GET /api/stats</td><td>App counters and token figures</td></tr></table>
+<h3>Who runs this</h3><p>Veilgecko is an independent project. It is not affiliated with or endorsed by Robinhood, Cloudflare or Pons.</p>
+<h3>Run the code</h3><p>The Shield the browser runs is <a href="shield.js">shield.js</a>. Its tests are <a href="verifier/shield.test.mjs">shield.test.mjs</a> and <a href="verifier/server.mjs">server.mjs</a>. Steps are on the <a href="verify.html#terminal">Verify page</a>.</p></section>
+</main>
+<footer class="big-foot">
+  <div class="foot-cols">
+    <div><span class="brand"><img src="mark.svg" alt="">veilgecko</span><p>Veilgecko veils the details in your question before it goes to an AI model.</p><p><a data-pons hidden target="_blank" rel="noopener">Pons ↗</a> <a data-x hidden target="_blank" rel="noopener">X ↗</a></p></div>
+    <div><h5>Product</h5><a href="app.html">Shield app</a><a href="console.html">Console and API</a><a href="/#shield">Try the Shield</a><a href="stats.html">Stats</a></div>
+    <div><h5>Learn</h5><a href="docs.html">Docs</a><a href="verify.html">Verify</a><a href="token.html">Token</a></div>
+    <div><h5>Identity</h5><dl><div><dt>category</dt><dd>privacy tool for AI</dd></div><div><dt>chain</dt><dd>Robinhood Chain</dd></div></dl></div>
+  </div>
+  <canvas class="vx foot-art" data-scene="footer" aria-hidden="true"></canvas>
+  <div class="foot-end"><span>© 2026 Veilgecko</span><span>Community token, no promise of profit.</span></div>
+</footer>
+<script src="config.js"></script><script src="common.js"></script><script src="vox.js"></script><script src="scenes.js"></script>
+</body>
+</html>

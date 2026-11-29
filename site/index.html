@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veilgecko · Ask AI, keep your details</title>
+<meta name="description" content="Veilgecko swaps emails, phone numbers, card numbers, API keys and wallet addresses for placeholders in your browser, before your question goes to an AI model.">
+<link rel="icon" href="mark.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veilgecko"><meta property="og:title" content="Veilgecko · Ask AI, keep your details"><meta property="og:description" content="Veilgecko swaps emails, phone numbers, card numbers, API keys and wallet addresses for placeholders in your browser, before your question goes to an AI model.">
+<meta property="og:image" content="https://veilgecko.xyz/og-veilgecko.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Veilgecko · Ask AI, keep your details"><meta name="twitter:description" content="Veilgecko swaps emails, phone numbers, card numbers, API keys and wallet addresses for placeholders in your browser, before your question goes to an AI model."><meta name="twitter:image" content="https://veilgecko.xyz/og-veilgecko.png">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="mark.svg" alt="">veilgecko</a>
+  <nav><a href="app.html">Shield app</a><a href="console.html">Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html">Docs</a></nav>
+  <div class="right"><span class="btn" data-ca aria-disabled="true">CA coming soon</span><a class="btn go" href="app.html">Open the app</a></div>
+</header>
+<nav class="sub"><a href="app.html">Shield app</a><a href="console.html">Console</a><a href="verify.html">Verify</a><a href="stats.html">Stats</a><a href="token.html">Token</a><a href="docs.html">Docs</a></nav>
+<main>
+
+<div class="hero" id="shield">
+  <canvas id="scene" aria-label="A gecko drawn in light dots. It changes colour when your text is veiled." role="img"></canvas>
+  <h1><span class="c-lime">Veilgecko</span> sends your <span class="c-orange">question</span>, and veils your <span class="c-blue">details</span></h1>
+  <p class="lede">Emails, phone numbers, cards, API keys and wallet addresses are swapped for placeholders in your browser, before anything is sent to an AI model. <span data-pre>When $VGECKO is live, holding it adds daily asks.</span><span data-live hidden>$VGECKO holders ask more every day.</span></p>
+  <div class="console">
+    <div class="tabs" role="tablist"><button role="tab" id="t-veil" aria-selected="true">Shield</button><button role="tab" id="t-back" aria-selected="false">Reply, restored</button></div>
+    <div class="box">
+      <textarea id="in" spellcheck="false" aria-label="Your text">Reply to veilgecko@example.com that I will call +1 415 555 0136. Refund wallet: 0x8ba1f109551bD432803012645Ac136ddd64DBA72</textarea>
+      <div class="bar"><span class="found" id="found">Try your own text. This box sends nothing.</span><span class="grow"></span><button class="btn go" id="go">Veil it</button><a class="btn" href="app.html">Ask the AI ↗</a></div>
+      <div class="out" id="out" hidden></div>
+    </div>
+    <div class="receives"><span>The model receives your veiled question</span><span>email <span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></span><span>phone <span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></span><span>wallet <span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></span></div>
+  </div>
+</div>
+
+<section class="morph" id="morph" aria-label="How a detail changes skin">
+  <div class="m-stage">
+    <div class="m-scan" aria-hidden="true"></div>
+    <div class="m-cap"><h2>You type your <span class="c-pink">details</span></h2><p>An email address, exactly as you wrote it.</p></div>
+    <div class="m-cap"><h2>They <span class="c-lime">change skin</span> in your browser</h2><p>The model only gets [EMAIL_1].</p></div>
+    <div class="m-cap"><h2><span class="c-orange">Veiled.</span> Then sent.</h2><p>Your real value stays in your tab.</p></div>
+    <div class="m-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="count"><div class="big">5</div><div>kinds on one shield<small>email, phone, card, secret, wallet</small><span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></div></div>
+  <div class="mq"><div class="mq-in" data-chips></div></div>
+</section>
+
+<section>
+  <div class="grid g3 stats3">
+    <div class="cell top-line" style="--c:var(--violet)"><div class="label"><i></i>Kinds of detail veiled</div><div class="big">5<small> kinds</small></div>
+      <div class="meter"><span>you</span><span class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span></div><div class="meter lit"><span>model</span><span class="dots"><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b></span></div>
+      <p>veilgecko@example.com leaves your browser as [EMAIL_1].</p></div>
+    <div class="cell top-line" style="--c:var(--teal)"><div class="label"><i></i>Requests the Shield makes</div><div class="big">0</div>
+      <dl><div><dt>Veiling</dt><dd>in your browser</dd></div><div><dt>Swap table</dt><dd>in this tab only</dd></div><div><dt>Chat history</dt><dd>gone with the tab</dd></div><div><dt>Check it</dt><dd>go offline, press Veil it</dd></div></dl></div>
+    <div class="cell top-line" style="--c:var(--blue)"><div class="label"><i></i>Wallet needed to try</div><div class="big">0</div>
+      <div class="tags"><span class="">no email</span><span class="">no password</span><span class="">no form</span></div><p>Visitors get 5 asks a day. Sign one message to let the server read your token balance.</p></div>
+  </div>
+</section>
+
+<div class="wire"></div>
+<section>
+  <div class="eyebrow" style="--c:var(--violet)"><i></i>Veilgecko app <span>the chat</span></div><h2>One window to veil and ask,<br>and a <span class="c-violet">record</span> for every reply</h2><p class="lede">Every answer arrives with a record of exactly what left your browser, and your real values are put back on your own screen.</p>
+  <div class="show" id="show">
+    <figure data-k="verify"><figcaption>Verify</figcaption><img src="shots/verify.jpg" alt="Verify page with passed checks" loading="lazy"></figure>
+    <figure data-k="chat" class="on"><figcaption>Chat</figcaption><img src="shots/chat.jpg" alt="Chat with real values restored, sample data" loading="lazy"></figure>
+    <figure data-k="record"><figcaption>Privacy record</figcaption><img src="shots/record.jpg" alt="Record showing the veiled text that was sent, sample data" loading="lazy"></figure>
+  </div>
+  <div class="pills" id="showtabs"><button data-k="verify">Verify</button><button data-k="chat" aria-selected="true">Chat</button><button data-k="record">Privacy record</button></div>
+  <a class="btn go center" href="app.html">Open the app ↗</a><p class="note">Screens from the app, with sample data</p>
+</section>
+
+<div class="wire"></div>
+<section id="catalog">
+  <div class="eyebrow" style="--c:var(--orange)"><i></i>Catalog <span>5 kinds</span></div><h2><span class="c-orange">Every detail on the shield,</span><br>beside what the model sees instead</h2><p class="lede">Each match gets a numbered placeholder. The same value keeps the same number for the whole chat.</p>
+  <div class="catalog">
+    <article class="cat lead"><canvas class="vx" data-cat="machine" aria-hidden="true"></canvas><div class="cat-cap"><p class="count-line"><b>5</b> kinds under the claw</p><p class="sub-line">The same rules run in your browser and on our server, <br>which refuses anything it can still read.</p></div></article>
+    <article class="cat"><canvas class="vx" data-cat="chat" aria-hidden="true"></canvas><div class="cat-cap" style="--c:var(--violet)"><h4><i></i>Email and phone</h4><p>sent as [EMAIL_1] and [PHONE_1]</p></div></article>
+    <article class="cat"><canvas class="vx" data-cat="nightcard" aria-hidden="true"></canvas><div class="cat-cap" style="--c:var(--pink)"><h4><i></i>Card numbers</h4><p>checksum tested, sent as [CARD_1]</p></div></article>
+    <article class="cat"><canvas class="vx" data-cat="tape" aria-hidden="true"></canvas><div class="cat-cap" style="--c:var(--teal)"><h4><i></i>API and private keys</h4><p>known formats, sent as [SECRET_1]</p></div></article>
+    <article class="cat"><canvas class="vx" data-cat="trace" aria-hidden="true"></canvas><div class="cat-cap" style="--c:var(--orange)"><h4><i></i>Wallet addresses</h4><p>0x and bc1, sent as [WALLET_1]</p></div></article>
+  </div>
+  <div class="filters" id="filters"><button data-f="ALL" aria-selected="true">All</button><button data-f="EMAIL">Email</button><button data-f="PHONE">Phone</button><button data-f="CARD">Card</button><button data-f="SECRET">Secret</button><button data-f="WALLET">Wallet</button><span class="found">sample values · pick a card to inspect it</span></div>
+  <div class="rows" id="rows"></div>
+  <div class="detail">
+    <div><div class="label" style="--c:var(--lime)"><i></i><span id="d-kind">EMAIL</span></div><div class="big mid" id="d-name">Email</div><code id="d-ph">[EMAIL_1]</code><dl><div><dt>What counts</dt><dd id="d-rule"></dd></div><div><dt>Where it is veiled</dt><dd>in your browser</dd></div></dl><div class="cta left"><a class="btn go" href="app.html">Try it in the app</a><a class="btn" href="docs.html">All the rules ↗</a></div></div>
+    <div><div class="label" style="--c:var(--violet)"><i></i>Live test</div><input id="d-in" spellcheck="false" aria-label="Test value"><div class="big mid wrap" id="d-out"></div><p class="small" id="d-note"></p></div>
+    <div><div class="label" style="--c:var(--orange)"><i></i>What the model sees</div><dl><div><dt>Your value</dt><dd id="d-before"></dd></div><div><dt>Sent instead</dt><dd id="d-after"></dd></div><div><dt>Put back by</dt><dd>your browser</dd></div></dl></div>
+  </div>
+</section>
+
+<div class="wire"></div>
+<section id="api">
+  <div class="eyebrow" style="--c:var(--orange)"><i></i>API <span>one key</span></div><h2><span class="c-orange">Change the address,</span><br>and your app gets the Shield</h2><p class="lede">OpenAI format, Anthropic format and MCP. Our server swaps known details before the open model sees them, and each reply reports what it forwarded.</p>
+  <div class="apiwrap">
+    <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://THIS-SITE/v1",
+    api_key=VEILGECKO_KEY)
+
+r = client.chat.completions.create(
+    model="auto",
+    messages=[{"role": "user",
+      "content": "Reply to veilgecko@example.com"}])
+
+# the model received:
+#   "Reply to [EMAIL_1]"</pre>
+    <div class="cell"><h3>What you get with a key</h3><dl><div><dt>Front doors</dt><dd>/v1/chat/completions · /v1/messages · /mcp</dd></div><div><dt>Models</dt><dd>two open Llama models</dd></div><div><dt>Receipt</dt><dd>shield counts and forwarded text</dd></div><div><dt>Records</dt><dd>no message text</dd></div><div><dt>Daily asks</dt><dd>shared with your plan</dd></div></dl><p class="small">With the API your text reaches our server before it is veiled. The web app veils in your browser.</p><div class="cta left"><a class="btn go" href="console.html">Make a key ↗</a><a class="btn" href="docs.html">API docs ↗</a></div></div>
+  </div>
+</section>
+
+<div class="wire"></div>
+<section id="token">
+  <div class="eyebrow" style="--c:var(--blue)"><i></i>Holder plan <span>every day</span></div><h2><span class="c-blue">Hold $VGECKO,</span> and ask more<br>every single day</h2><p class="lede">The Shield is free for everyone. Holding adds daily asks, read from your balance on Robinhood Chain. No staking, no locking.</p>
+  <div class="split">
+    <div class="art tall"><canvas class="vx " data-scene="portal" aria-hidden="true"></canvas></div>
+    <div>
+      <ol class="steps"><li class="on"><b>1</b><h4>Hold $VGECKO</h4><p>Your wallet is your account. Nothing to sign up for.</p></li><li><b>2</b><h4>Sign one message</h4><p>It moves nothing and approves nothing.</p></li><li><b>3</b><h4>Ask more</h4><p>The server reads balanceOf and sets your daily asks.</p></li></ol>
+      <div class="buys"><div class="buys-top"><span>What a plan gives</span><span class="pills small-p" id="tiers"><button data-t="free">Free</button><button data-t="holder" aria-selected="true">1M+</button><button data-t="pro">5M+</button></span></div>
+        <div class="buys-grid"><div style="--c:var(--violet)"><small>Asks a day</small><b id="b-day">40</b></div><div style="--c:var(--pink)"><small>Asks in a week</small><b id="b-week">280</b></div><div style="--c:var(--teal)"><small>Times the free plan</small><b id="b-x">8×</b></div><div style="--c:var(--orange)"><small>Tokens to hold</small><b id="b-hold">1M</b></div></div>
+        <p class="small">All plans share one total daily AI allowance.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wire"></div>
+<section>
+  <div class="eyebrow" style="--c:var(--pink)"><i></i>Features <span>what you get</span></div><h2><span class="c-pink">Everything here</span> works on one shield,<br>without reading your details</h2>
+  <div class="bento">
+    <article class="feat w7" style="--c:var(--violet)"><canvas class="vx " data-scene="rail" aria-hidden="true"></canvas><div class="tags"><span class="">[EMAIL_1]</span><span class="hot">one table per chat</span></div><h3><i>▤</i>One table, every turn</h3><p>The same value keeps the same placeholder from your first message to your last, so the model can follow along.</p></article>
+    <article class="feat w5" style="--c:var(--violet)"><canvas class="vx " data-scene="scanner" aria-hidden="true"></canvas><div class="tags"><span class="">email</span><span class="">phone</span><span class="hot">card</span></div><h3><i>⌖</i>Details come off first</h3><p>Matches are swapped before the request is built. You read the exact text before you send it.</p></article>
+    <article class="feat w4" style="--c:var(--teal)"><canvas class="vx " data-scene="safe" aria-hidden="true"></canvas><div class="tags"><span class="">server guard</span><span class="hot">422 refused</span></div><h3><i>▣</i>A second guard</h3><p>If the web chat ever sends a detail the Shield knows, our server refuses it before the AI model sees anything.</p></article>
+    <article class="feat w4" style="--c:var(--pink)"><canvas class="vx " data-scene="laptop" aria-hidden="true"></canvas><div class="tags"><span class="">this tab</span><span class="">no export</span></div><h3><i>▢</i>History in your tab</h3><p>Real values and the chat stay in the open tab. Close it and they are gone.</p></article>
+    <article class="feat w4" style="--c:var(--teal)"><canvas class="vx " data-scene="code" aria-hidden="true"></canvas><div class="tags"><span class="hot">/v1</span><span class="">OpenAI · Anthropic · MCP</span></div><h3><i>&gt;_</i>An API with the Shield on</h3><p>Point your client at Veilgecko. Known details are swapped on our server before the model sees them.</p></article>
+    <article class="feat w6" style="--c:var(--violet)"><canvas class="vx " data-scene="piston" aria-hidden="true"></canvas><div class="tags"><span class="">resets 00:00 UTC</span><span class="hot">5 · 40 · 150</span></div><h3><i>◫</i>A meter you can read</h3><p>Every reply shows how many asks you used. An ask the model fails to answer is not counted.</p></article>
+    <article class="feat w6" style="--c:var(--blue)"><canvas class="vx " data-scene="machine" aria-hidden="true"></canvas><div class="tags"><span class="">personal_sign</span><span class="hot">no approval</span></div><h3><i>⌁</i>Sign in with one message</h3><p>No email and no password. The message costs nothing and moves nothing.</p></article>
+  </div>
+</section>
+
+<div class="wire"></div>
+<section>
+  <div class="eyebrow" style="--c:var(--violet)"><i></i>How it works <span>one question</span></div><h2><span class="c-violet">Every detail</span> changes its skin at the door</h2><p class="lede">You write as usual. The model gets the question with placeholders, and the reply comes home to your real values.</p>
+  <div class="gatewrap"><canvas class="vx gate" data-scene="gate" aria-hidden="true"></canvas><div class="who"><span><b>You</b>real values stay here</span><span><b>Veilgecko</b>details change skin here</span><span><b>AI model</b>sees placeholders</span></div></div>
+  <div class="pills" id="steps"><button data-s="0" aria-selected="true">1 Written</button><button data-s="1">2 Veiled</button><button data-s="2">3 Answered</button><button data-s="3">4 Restored</button><button id="auto">❚❚ Pause</button></div>
+  <div class="grid g2"><div class="cell"><h3>Details removed</h3><p>Five kinds of detail are swapped on your own device before the request is built.</p></div><div class="cell"><h3>No text written down</h3><p>Our server code keeps counters and one-time sign-in messages. It does not write your question or the reply anywhere. The model runs on Cloudflare, under its own policy.</p></div></div>
+  <a class="btn center" href="docs.html">What is sent and stored ↗</a>
+</section>
+
+<div class="wire"></div>
+<section>
+  <div class="eyebrow" style="--c:var(--teal)"><i></i>Everyday use <span>three examples</span></div><h2><span class="c-pink">Support replies,</span> <span class="c-teal">debugging</span> <span class="c-soft">and</span> <span class="c-orange">wallet questions,</span><br>veiled before you press send</h2>
+  <div class="gallery">
+    <article class="art big-a"><canvas class="vx " data-scene="racks" aria-hidden="true"></canvas><div class="cap"><h4>“Why does this request fail with my key sk-…?”</h4><p><span>Debugging</span><em class="c-teal">sent as [SECRET_1]</em></p></div></article>
+    <article class="art"><canvas class="vx " data-scene="mail" aria-hidden="true"></canvas><div class="cap"><h4>“Write a calm reply to this customer’s email.”</h4><p><span>Support</span><em class="c-pink">sent as [EMAIL_1]</em></p></div></article>
+    <article class="art"><canvas class="vx " data-scene="disc" aria-hidden="true"></canvas><div class="cap"><h4>“Explain what could go wrong sending to this wallet.”</h4><p><span>Wallet</span><em class="c-orange">sent as [WALLET_1]</em></p></div></article>
+  </div>
+  <p class="note">Example questions</p>
+</section>
+
+<div class="wire"></div>
+<section>
+  <div class="eyebrow" style="--c:var(--pink)"><i></i>Token <span>$VGECKO</span></div><h2><span class="c-pink">$VGECKO</span> turns a balance<br>into more questions a day</h2><p class="lede"><span data-pre>A community token for Robinhood Chain, not live yet. It does one thing in the app: it raises your daily asks.</span><span data-live hidden>A community token launched through Pons on Robinhood Chain. It does one thing in the app: it raises your daily asks.</span></p>
+  <div class="tpanel">
+    <div class="tmain"><h4>Daily asks by plan</h4><p class="small">The highest plan your balance reaches applies.</p><div class="big">150<small> asks a day at the top plan</small></div>
+      <div class="bars"><i style="--w:5;--c:var(--soft)"></i><i style="--w:35;--c:var(--pink)"></i><i style="--w:110;--c:var(--lime)"></i></div>
+      <div class="legend"><div style="--c:var(--soft)"><b>5</b><span>Free</span></div><div style="--c:var(--pink)"><b>40</b><span>Hold 1M+</span></div><div style="--c:var(--lime)"><b>150</b><span>Hold 5M+</span></div></div></div>
+    <div class="tside"><div><small>Next reset</small><b class="c-lime" id="reset">--:--:--</b><span>asks reset at 00:00 UTC</span></div><div><small>Asks answered today</small><b id="live-asks">–</b><span>read from our server</span></div><div><small>Chain</small><b>Robinhood</b><span>chain id 4663, gas in ETH</span></div></div>
+  </div>
+  <div class="grid g2 tarts">
+    <article class="art"><canvas class="vx " data-scene="hourglass" aria-hidden="true"></canvas><div class="cap"><h4>Fresh asks every day</h4><p>Nothing carries over and nothing is locked. The counter starts again at 00:00 UTC.</p></div></article>
+    <article class="art"><canvas class="vx " data-scene="step1" aria-hidden="true"></canvas><div class="cap"><h4>Read from the chain</h4><p>Your plan comes from a balanceOf call, and the app shows you the call.</p></div></article>
+  </div>
+  <div class="cta"><span class="btn" data-ca aria-disabled="true">CA coming soon</span><a class="btn go" data-pons hidden target="_blank" rel="noopener">Open on Pons ↗</a><a class="btn" href="token.html">Token details ↗</a></div>
+</section>
+
+<div class="wire"></div>
+<section id="verify">
+  <div class="eyebrow" style="--c:var(--teal)"><i></i>Verify <span>do not take our word</span></div><h2>Every claim comes with a way to <span class="c-teal">check it</span></h2>
+  <table>
+    <tr><th>Claim</th><th>How you check it</th></tr>
+    <tr><td>Veiling happens in your browser</td><td>Turn your connection off and press Veil it. It still works.</td></tr>
+    <tr><td>Your real values are not sent</td><td>The page shows the exact text to be sent. Compare it with the Network tab of your browser.</td></tr>
+    <tr><td>The chat endpoint refuses unveiled details</td><td>Run check 2 on the Verify page.</td></tr>
+    <tr><td>The API veils before the model</td><td>Run api.mjs from the Verify page. It checks what the server reports it forwarded.</td></tr>
+    <tr><td>The holder plan is read from the chain</td><td>The app shows the balance it read for your signed-in wallet, and the call behind it.</td></tr>
+  </table>
+  <div class="limits"><b>What the Shield does not find:</b> names, street addresses, or anything that needs context. Values written in an unusual way can pass. The rest of your text is readable by our server and the AI provider.</div>
+  <a class="btn go center" href="verify.html">Run the checks yourself ↗</a>
+</section>
+
+<div class="wire"></div>
+<section id="faq" class="faq2">
+  <div><div class="eyebrow" style="--c:var(--orange)"><i></i>Questions <span>plain answers</span></div><h2>What people<br>ask <span class="c-orange">first</span></h2></div>
+  <div>
+    <details open><summary>Does this make me anonymous?</summary><p>No. It swaps the kinds of detail listed above. Your wording can still identify you, and the Shield does not find names or street addresses.</p></details>
+    <details><summary>Do I need the token?</summary><p>No. The Shield is free with no limit and visitors can ask 5 times a day. The token only adds daily asks.</p></details>
+    <details><summary>Which AI model answers?</summary><p>Open models on Cloudflare Workers AI. The name of the model is shown on every reply, and replies can be wrong.</p></details>
+    <details><summary>Where is my chat kept?</summary><p>In the open browser tab. Our server code does not write questions or replies anywhere.</p></details>
+    <details><summary>Where is the contract address?</summary><p>It will be shown at the top of this site. Until then it reads “coming soon”.</p></details>
+    <details><summary>Does holding earn anything?</summary><p>No. There is no share of fees, no dividend and no promise of profit. Holding only raises your daily asks.</p></details>
+  </div>
+</section>
+
+<section class="start">
+  <div class="eyebrow" style="--c:var(--lime)"><i></i>Get started <span>three steps</span></div>
+  <h2><span class="c-lime">Keep your details.</span> Send the question.</h2>
+  <div class="cta"><a class="btn go" href="app.html">Open the app ↗</a><a class="btn" href="docs.html">Read the docs ↗</a></div>
+  <div class="grid g3 three">
+    <div class="cell"><canvas class="vx " data-scene="step1" aria-hidden="true"></canvas><h3><b>1</b>Open the app</h3><p>No wallet needed to try it.</p></div>
+    <div class="cell"><canvas class="vx " data-scene="step2" aria-hidden="true"></canvas><h3><b>2</b>Write, then check</h3><p>Read the exact text that will be sent.</p></div>
+    <div class="cell"><canvas class="vx " data-scene="step3" aria-hidden="true"></canvas><h3><b>3</b>Veil and send</h3><p>The reply comes back with your values in place.</p></div>
+  </div>
+</section>
+
+</main>
+<footer class="big-foot">
+  <div class="foot-cols">
+    <div><span class="brand"><img src="mark.svg" alt="">veilgecko</span><p>Veilgecko veils the details in your question before it goes to an AI model.</p><p><a data-pons hidden target="_blank" rel="noopener">Pons ↗</a> <a data-x hidden target="_blank" rel="noopener">X ↗</a></p></div>
+    <div><h5>Product</h5><a href="app.html">Shield app</a><a href="console.html">Console and API</a><a href="/#shield">Try the Shield</a><a href="stats.html">Stats</a></div>
+    <div><h5>Learn</h5><a href="docs.html">Docs</a><a href="verify.html">Verify</a><a href="token.html">Token</a></div>
+    <div><h5>Identity</h5><dl><div><dt>category</dt><dd>privacy tool for AI</dd></div><div><dt>chain</dt><dd>Robinhood Chain</dd></div></dl></div>
+  </div>
+  <canvas class="vx foot-art" data-scene="footer" aria-hidden="true"></canvas>
+  <div class="foot-end"><span>© 2026 Veilgecko</span><span>Community token, no promise of profit.</span></div>
+</footer>
+<script src="config.js"></script><script src="common.js"></script><script src="shield.js"></script><script src="art.js"></script><script src="vox.js"></script><script src="scenes.js"></script><script src="catalog.js"></script><script src="home.js"></script><script src="morph.js"></script>
+</body>
+</html>
