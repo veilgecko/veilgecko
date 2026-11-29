@@ -131,3 +131,4 @@ pre.code{border:1px solid var(--line);background:var(--bg);padding:16px 18px;ove
 
 @media(max-width:820px){.top .right .btn.xtop{display:inline-flex}}
 @media(max-width:820px){.top .right .btn.tgtop{display:inline-flex}}
+.top .btn.xtop,.top .btn.tgtop{display:inline-flex;align-items:center;justify-content:center;min-width:40px}

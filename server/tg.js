@@ -1,14 +1,20 @@
 
 /* ---------- Telegram group helper (official Bot API, webhook) ----------
-   The answer to Telegram is sent as the webhook response, so the server never holds the bot token.
-   Nothing from the chat is stored or logged, and nothing is sent to a model. */
-const TG_OK_HOSTS = ['veilgecko.xyz', 'ponsfamily.com'];
+   Most answers go back as the webhook response. /veil also removes the original message, which needs the bot
+   token (secret TG_TOKEN). Nothing from the chat is stored or logged, and nothing is sent to a model. */
+const TG_OK_PATHS = { 'veilgecko.xyz': /^/, 'x.com': /^\/veilgecko(\/|$|\?)/i, 'twitter.com': /^\/veilgecko(\/|$|\?)/i, 't.me': /^\/veilgeckochat(\/|$|\?)/i, 'github.com': /^\/veilgecko(\/|$|\?)/i };
+const tgEsc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+async function tgApi(env, method, body) {
+  if (!env.TG_TOKEN) return null;
+  try { const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) }); return await r.json(); }
+  catch (e) { return null; }
+}
 const TG_CARDS = ['start', 'about', 'ca', 'welcome'];
 function tgTexts(origin, cfg) {
   const ca = cfg.ca;
   const T = (icon, title, body) => `${icon} <b>${title}</b>\n\n${body}`;
   return {
-    start: T('🦎', 'Veilgecko helper', `Ask the AI. Keep your details.\n\n/about  what Veilgecko is\n/ca  contract address\n/buy  how to buy\n/shield  what the Shield does\n/api  API, OpenAI, Anthropic, MCP\n/privacy  what is stored\n/holders  holder plan\n/limits  what it cannot do\n/verify  check our claims\n/safety  avoid fakes\n/links  official links`),
+    start: T('🦎', 'Veilgecko helper', `Ask the AI. Keep your details.\n\n/about  what Veilgecko is\n/ca  contract address\n/buy  how to buy\n/veil  try the Shield right here\n/stats  live counters\n/shield  what the Shield does\n/api  API, OpenAI, Anthropic, MCP\n/privacy  what is stored\n/holders  holder plan\n/limits  what it cannot do\n/verify  check our claims\n/safety  avoid fakes\n/links  official links`),
     about: T('🦎', 'What is Veilgecko?', `A privacy layer for AI, built for Robinhood Chain. The Shield swaps the emails, phone numbers, card numbers, API keys and wallet addresses it recognises for labels such as <code>[EMAIL_1]</code> before an AI model sees them.\n\nWeb chat, an API in OpenAI and Anthropic formats, and an MCP server.`),
     ca: ca ? T('📜', 'Official $VGECKO contract', `<code>${ca}</code>\n\nIt must match the address on veilgecko.xyz. Check before you buy.`)
       : T('📜', 'CA coming soon', `The only official address will be the one shown on veilgecko.xyz.\n\n⚠️ Any address posted before that is not ours.`),
@@ -23,7 +29,8 @@ function tgTexts(origin, cfg) {
     holders: T('💎', 'Holder plan', `Holding $VGECKO adds daily asks. The server reads your balance on Robinhood Chain after you sign a message with your wallet.\n\nThe Shield is the same for everyone.`),
     verify: T('✅', 'Check it yourself', `Do not take our word for it. The Verify page has worked examples and test scripts. Public counters are on the Stats page.`),
     safety: T('⚠️', 'Stay safe', `• Admins will never DM you first\n• Never share a seed phrase or private key\n• No presale, no airdrop, no wallet "verification"\n• The only official CA is the one on veilgecko.xyz`),
-    links: T('🔗', 'Official links', `Website: ${origin}\nX: https://x.com/veilgecko`),
+    links: T('🔗', 'Official links', `Website: ${origin}\nX: https://x.com/veilgecko\nTelegram: https://t.me/veilgeckochat\nCode: https://github.com/veilgecko/veilgecko`),
+    veilhelp: T('🛡', 'Try the Shield here', `Type <code>/veil</code> and some text, for example:\n<code>/veil mail veilgecko@example.com or call +1 415 555 0136</code>\n\nI reply with the veiled text and remove your message. Please use made-up details.`),
     roadmap: T('🧭', 'What is live', `We do not promise future features. What you can use today is on veilgecko.xyz: Shield chat, Console, API, MCP, Verify and Stats.`),
     gm: `gm 🦎  Type /help to see what I can answer.`
   };
@@ -59,7 +66,8 @@ function tgButtons(what, origin, cfg) {
   const pons = cfg.ca ? u('🛒 Open on Pons', 'https://ponsfamily.com/launchpad/' + cfg.ca) : null;
   const copy = cfg.ca ? { text: '📋 Copy CA', copy_text: { text: cfg.ca } } : null;
   const rows = {
-    start: [[site, app], [con, ver], [x]], welcome: [[site, app], [x]], links: [[site, x], [app, docs]], about: [[app, docs], [site]],
+    start: [[site, app], [con, ver], [x]], welcome: [[site, app], [x]], links: [[site, x], [u('💻 GitHub', 'https://github.com/veilgecko/veilgecko'), docs]], about: [[app, docs], [site]],
+    veilhelp: [[app]], veil: [[app]], stats: [[u('📊 Stats page', origin + '/stats.html'), ver]],
     ca: cfg.ca ? [[copy], [pons, site]] : [[site, x]], buy: cfg.ca ? [[copy], [pons, site]] : [[site, x]], price: cfg.ca ? [[pons]] : [[site]],
     shield: [[app, ver]], api: [[con, docs]], privacy: [[docs, ver]], limits: [[docs]], holders: [[u('💎 Token page', origin + '/token.html')]],
     verify: [[ver, u('📊 Stats', origin + '/stats.html')]], safety: [[site]], roadmap: [[site]]
@@ -75,7 +83,10 @@ function tgIsBad(msg, cfg) {
   return links.some(l => {
     let h = '';
     try { h = new URL(/^https?:/i.test(l) ? l : 'https://' + l).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return true; }
-    return !TG_OK_HOSTS.includes(h);
+    if (h === 'ponsfamily.com') return !(cfg.ca && l.toLowerCase().includes(cfg.ca.toLowerCase()));   // only the official token page
+    const ok = TG_OK_PATHS[h]; if (!ok) return true;
+    let path = '/'; try { path = new URL(/^https?:/i.test(l) ? l : 'https://' + l).pathname; } catch (e) {}
+    return !ok.test(path);
   });
 }
 async function telegram(env, request, url) {
@@ -105,6 +116,24 @@ async function telegram(env, request, url) {
     return say('welcome', `🦎 <b>Welcome, ${name}</b>\n\nAsk the AI. Keep your details.\n\nType /ca for the contract address or /help for everything else.\n⚠️ Admins will never DM you first.`);
   }
   if (!msg.text) return none();
-  const texts = tgTexts(origin, cfg), what = tgIntent(msg.text);
+  const texts = tgTexts(origin, cfg);
+  const vm = msg.text.match(/^\/veil(?:@[A-Za-z0-9_]+)?(?:\s+([\s\S]+))?$/);
+  if (vm) {
+    const raw = (vm[1] || '').trim();
+    if (!raw) return say('veilhelp', texts.veilhelp);
+    if (raw.length > 1500) return say('veilhelp', '🛡 <b>Too long</b>\n\nKeep it under 1,500 characters here. The web app takes more.');
+    const v = Shield.veil(raw), kinds = Object.entries(v.count).map(([k, n]) => k.toLowerCase() + ' ' + n).join(' · ');
+    if (!kinds) return say('veil', '🛡 <b>Nothing to veil</b>\n\nThe Shield found no email, phone number, card number, secret key or wallet address in that text.');
+    const removed = group && (await tgApi(env, 'deleteMessage', { chat_id: chat.id, message_id: msg.message_id }))?.ok;
+    const who = msg.from && !isAdmin ? ' for ' + tgEsc(String(msg.from.first_name || '').slice(0, 40)) : '';
+    return say('veil', `🛡 <b>Veiled${who}</b>\n\n<code>${tgEsc(v.text)}</code>\n\nSwapped: ${kinds}\n` + (removed ? 'Your original message was removed from this group.' : (group ? 'Please delete your original message.' : 'This is what an AI model would receive.')));
+  }
+  const what = tgIntent(msg.text);
+  if (what === 'stats') {
+    let st = null; try { st = await stats(env, url.origin); } catch (e) {}
+    if (!st) return say('stats', '📊 <b>Live counters</b>\n\nThe counters did not load. Try again in a minute.');
+    const vk = Object.entries(st.veiledByApi || {}).map(([k, n]) => k.toLowerCase() + ' ' + n).join(' · ') || 'none yet';
+    return say('stats', `📊 <b>Veilgecko, live</b>\n\nAsks today: <b>${st.asksToday}</b>\nShared AI allowance used today: <b>${st.aiAllowanceUsedPct}%</b>\nAsks in total: <b>${st.asksTotal}</b>\nAPI calls in total: <b>${st.apiCallsTotal}</b>\nVeiled by the API: ${vk}` + (st.token ? `\n\nToken supply: ${st.token.supply}\nAt the burn address: ${st.token.atBurnAddress}\nRead at block ${st.token.block}` : ''));
+  }
   return Object.prototype.hasOwnProperty.call(texts, what) ? say(what, texts[what]) : none();
 }
