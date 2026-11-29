@@ -6,6 +6,6 @@
     proMin: 5000000,
     pons: '',
     x: 'https://x.com/veilgecko',
-    telegram: ''
+    telegram: 'https://t.me/veilgeckochat'
   };
 })(typeof window !== 'undefined' ? window : globalThis);
