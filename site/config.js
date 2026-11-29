@@ -5,6 +5,6 @@
     holderMin: 1000000,
     proMin: 5000000,
     pons: '',
-    x: ''
+    x: 'https://x.com/veilgecko'
   };
 })(typeof window !== 'undefined' ? window : globalThis);
