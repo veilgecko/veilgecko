@@ -3,33 +3,68 @@
    The answer to Telegram is sent as the webhook response, so the server never holds the bot token.
    Nothing from the chat is stored or logged, and nothing is sent to a model. */
 const TG_OK_HOSTS = ['veilgecko.xyz', 'ponsfamily.com'];
+const TG_CARDS = ['start', 'about', 'ca', 'welcome'];
 function tgTexts(origin, cfg) {
   const ca = cfg.ca;
-  const caText = ca ? `The official $VGECKO contract address:\n\n<code>${ca}</code>\n\nSame address on ${origin}. Check it there before you buy.`
-    : `CA coming soon.\n\nThe only official address will be the one shown on ${origin}. Any address posted before that is not ours.`;
+  const T = (icon, title, body) => `${icon} <b>${title}</b>\n\n${body}`;
   return {
-    start: `Hi, I am the Veilgecko helper.\n\n/ca  contract address\n/web  website\n/shield  what the Shield does\n/api  API key, OpenAI and Anthropic formats, MCP\n/verify  check our claims yourself\n/holders  holder plan\n/buy  how to buy\n/safety  avoid fakes`,
-    ca: caText,
-    web: `Website: ${origin}\nConsole: ${origin}/console.html\nDocs: ${origin}/docs.html`,
-    shield: `The Veilgecko Shield swaps the emails, phone numbers, card numbers, API keys and wallet addresses it recognises for labels before an AI model sees them.\n\nIt does not find names, street addresses or anything that needs context.\n\nTry it: ${origin}/app.html\nPlease do not paste real personal details in this group.`,
-    api: `Create a key on ${origin}/console.html\nOpenAI format: ${origin}/v1\nAnthropic format: ${origin}/v1/messages\nMCP: ${origin}/mcp\n\nText only. Limits are listed in the docs: ${origin}/docs.html`,
-    verify: `Check it yourself: ${origin}/verify.html\nPublic counters: ${origin}/stats.html`,
-    holders: `Holder plans add daily asks. The server reads your balance on Robinhood Chain after you sign a message with your wallet.\nThe Shield is the same for everyone.\n\nDetails: ${origin}/token.html`,
-    buy: ca ? `1. Open ${origin} and compare the contract address.\n2. Open https://ponsfamily.com/launchpad/${ca}\n3. Connect your own wallet on Robinhood Chain and swap.\n\nCA:\n<code>${ca}</code>`
-      : `The token is not live yet. When it is, the CA and the Pons link will be on ${origin}.`,
-    safety: `Admins will not message you first.\nNever share a seed phrase or private key, with anyone.\nThere is no presale and no wallet "verification".\nThe only official CA is the one on ${origin}.`
+    start: T('🦎', 'Veilgecko helper', `Ask the AI. Keep your details.\n\n/about  what Veilgecko is\n/ca  contract address\n/buy  how to buy\n/shield  what the Shield does\n/api  API, OpenAI, Anthropic, MCP\n/privacy  what is stored\n/holders  holder plan\n/limits  what it cannot do\n/verify  check our claims\n/safety  avoid fakes\n/links  official links`),
+    about: T('🦎', 'What is Veilgecko?', `A privacy layer for AI, built for Robinhood Chain. The Shield swaps the emails, phone numbers, card numbers, API keys and wallet addresses it recognises for labels such as <code>[EMAIL_1]</code> before an AI model sees them.\n\nWeb chat, an API in OpenAI and Anthropic formats, and an MCP server.`),
+    ca: ca ? T('📜', 'Official $VGECKO contract', `<code>${ca}</code>\n\nIt must match the address on veilgecko.xyz. Check before you buy.`)
+      : T('📜', 'CA coming soon', `The only official address will be the one shown on veilgecko.xyz.\n\n⚠️ Any address posted before that is not ours.`),
+    buy: ca ? T('🛒', 'How to buy $VGECKO', `1. Compare the CA on veilgecko.xyz\n2. Open it on Pons (button below)\n3. Connect your own wallet on Robinhood Chain and swap\n\n<code>${ca}</code>`)
+      : T('🛒', 'Not live yet', `When the token is live, the CA and the Pons link will be on veilgecko.xyz.`),
+    price: ca ? T('📈', 'Price and chart', `See them on the official Pons page (button below). We do not make price predictions.`)
+      : T('📈', 'No chart yet', `The token is not live yet. Any chart posted now is not ours.`),
+    shield: T('🛡', 'The Shield', `It swaps five kinds of detail for labels: email, phone, card number, secret key, wallet address.\n\nIn the web app this happens in your browser. With the API it happens on our server, before the model.\n\n<i>Please do not paste real personal details in this group.</i>`),
+    api: T('🔌', 'API and MCP', `OpenAI format: <code>${origin}/v1</code>\nAnthropic format: <code>${origin}/v1/messages</code>\nMCP: <code>${origin}/mcp</code>\n\nMake a key in the Console. Text only, limits are in the docs.`),
+    privacy: T('🔒', 'What is stored', `API call records hold time, model, counts and token numbers. Our code records no message text.\n\nThis is our server reporting on itself. Cloudflare hosts the server and the models and handles traffic under its own policy.\n\nThis bot stores nothing from the chat.`),
+    limits: T('🚧', 'What it cannot do', `• It does not find names, street addresses or anything that needs context\n• A value written in an unusual way can pass\n• API: text only, up to 500 output tokens\n• Everyone shares one daily AI allowance\n• AI replies can be wrong`),
+    holders: T('💎', 'Holder plan', `Holding $VGECKO adds daily asks. The server reads your balance on Robinhood Chain after you sign a message with your wallet.\n\nThe Shield is the same for everyone.`),
+    verify: T('✅', 'Check it yourself', `Do not take our word for it. The Verify page has worked examples and test scripts. Public counters are on the Stats page.`),
+    safety: T('⚠️', 'Stay safe', `• Admins will never DM you first\n• Never share a seed phrase or private key\n• No presale, no airdrop, no wallet "verification"\n• The only official CA is the one on veilgecko.xyz`),
+    links: T('🔗', 'Official links', `Website: ${origin}\nX: https://x.com/veilgecko`),
+    roadmap: T('🧭', 'What is live', `We do not promise future features. What you can use today is on veilgecko.xyz: Shield chat, Console, API, MCP, Verify and Stats.`),
+    gm: `gm 🦎  Type /help to see what I can answer.`
   };
 }
-const TG_ALIAS = { help: 'start', contract: 'ca', website: 'web', site: 'web', howtobuy: 'buy', mcp: 'api', holder: 'holders', scam: 'safety' };
+const TG_ALIAS = { help: 'start', contract: 'ca', website: 'links', web: 'links', site: 'links', x: 'links', howtobuy: 'buy', chart: 'price', mcp: 'api', holder: 'holders', scam: 'safety', utility: 'about' };
+/* short plain messages that are clearly a question about the project; anything else is left alone */
+const TG_ASK = [
+  ['ca', /^(ca|contract|contract address)( \?)?( pls| please| plz)?$|\b(what('?s| is)|where('?s| is)|send|drop|give) (me )?(the )?(ca|contract)\b/],
+  ['buy', /\bhow (to|do i|can i) buy\b|\bwhere (to|can i) buy\b/],
+  ['price', /^(price|chart|mc|market ?cap)$|\b(what('?s| is) the|current) (price|chart|market ?cap)\b/],
+  ['safety', /\b(is (this|it) (a )?(scam|rug|safe|legit)|airdrop|presale|whitelist)\b/],
+  ['about', /\b(what('?s| is) (this|veilgecko|the project|the utility)|utility)\b/],
+  ['privacy', /\b(do you (store|save|log|keep)|is my data|what do you store)\b/],
+  ['api', /\b(api key|how (to|do i) (use|get) (the )?api|mcp)\b/],
+  ['holders', /\b(holder (plan|benefit)s?|benefits? (of|for) hold)/],
+  ['roadmap', /\b(road ?map|what('?s| is) next)\b/],
+  ['links', /^(web|website|site|link|links|twitter|x)$|\b(official (link|site|website)s?|what('?s| is) the (website|link|twitter))\b/],
+  ['buy', /\b(wen|when) (launch|token|ca)\b/],
+  ['gm', /^(gm|gm gm|good morning|hello|hi)( all| everyone| guys| fam)?$/]
+];
 function tgIntent(text) {
   const t = text.trim().toLowerCase();
   const cmd = t.match(/^\/([a-z]+)(@[a-z0-9_]+)?(\s|$)/);
   if (cmd) return TG_ALIAS[cmd[1]] || cmd[1];
   if (t.length > 80) return '';
-  if (/^(ca|contract|contract address)\s*(\?|pls|please)*$/.test(t) || /\b(what('?s| is)|where('?s| is)|send|drop) (the )?(ca|contract)\b/.test(t)) return 'ca';
-  if (/\bhow (to|do i|can i) buy\b/.test(t)) return 'buy';
-  if (/^(web|website|site|link)\s*\?*$/.test(t)) return 'web';
-  return '';
+  const q = t.replace(/\s*\?+/g, ' ?').replace(/[!.,]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/ \?$/, '');
+  const hit = TG_ASK.find(([, re]) => re.test(q));
+  return hit ? hit[0] : '';
+}
+function tgButtons(what, origin, cfg) {
+  const u = (text, url) => ({ text, url });
+  const site = u('🌐 Website', origin), x = u('𝕏 Follow', 'https://x.com/veilgecko'), app = u('🛡 Try the Shield', origin + '/app.html'), con = u('🔌 Console', origin + '/console.html'), docs = u('📖 Docs', origin + '/docs.html'), ver = u('✅ Verify', origin + '/verify.html');
+  const pons = cfg.ca ? u('🛒 Open on Pons', 'https://ponsfamily.com/launchpad/' + cfg.ca) : null;
+  const copy = cfg.ca ? { text: '📋 Copy CA', copy_text: { text: cfg.ca } } : null;
+  const rows = {
+    start: [[site, app], [con, ver], [x]], welcome: [[site, app], [x]], links: [[site, x], [app, docs]], about: [[app, docs], [site]],
+    ca: cfg.ca ? [[copy], [pons, site]] : [[site, x]], buy: cfg.ca ? [[copy], [pons, site]] : [[site, x]], price: cfg.ca ? [[pons]] : [[site]],
+    shield: [[app, ver]], api: [[con, docs]], privacy: [[docs, ver]], limits: [[docs]], holders: [[u('💎 Token page', origin + '/token.html')]],
+    verify: [[ver, u('📊 Stats', origin + '/stats.html')]], safety: [[site]], roadmap: [[site]]
+  }[what];
+  return rows ? { inline_keyboard: rows } : undefined;
 }
 function tgIsBad(msg, cfg) {
   const text = msg.text || msg.caption || '';
@@ -56,12 +91,20 @@ async function telegram(env, request, url) {
   const isAdmin = !!(msg.sender_chat && msg.sender_chat.id === chat.id);
   if (group && !isAdmin && tgIsBad(msg, cfg)) return J({ method: 'deleteMessage', chat_id: chat.id, message_id: msg.message_id });
   if (!u.message) return none();
-  const say = (text) => J({ method: 'sendMessage', chat_id: chat.id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true } });
+  /* one answer per update: a banner card for the big ones, a text card for the rest */
+  const say = (what, text) => {
+    const base = { chat_id: chat.id, parse_mode: 'HTML', reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true } };
+    const markup = tgButtons(what, origin, cfg); if (markup) base.reply_markup = markup;
+    if (TG_CARDS.includes(what)) return J({ method: 'sendPhoto', ...base, photo: origin + '/tg-banner.png', caption: text });
+    return J({ method: 'sendMessage', ...base, text, link_preview_options: { is_disabled: true } });
+  };
   if (msg.new_chat_members) {
-    if (!msg.new_chat_members.some(m => !m.is_bot)) return none();
-    return say(`Welcome to Veilgecko.\nType /ca for the contract address or /help for everything else.\nAdmins will not message you first.`);
+    const people = msg.new_chat_members.filter(m => !m.is_bot);
+    if (!people.length) return none();
+    const name = String(people[0].first_name || 'friend').slice(0, 40).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    return say('welcome', `🦎 <b>Welcome, ${name}</b>\n\nAsk the AI. Keep your details.\n\nType /ca for the contract address or /help for everything else.\n⚠️ Admins will never DM you first.`);
   }
   if (!msg.text) return none();
   const texts = tgTexts(origin, cfg), what = tgIntent(msg.text);
-  return Object.prototype.hasOwnProperty.call(texts, what) ? say(texts[what]) : none();
+  return Object.prototype.hasOwnProperty.call(texts, what) ? say(what, texts[what]) : none();
 }
