@@ -8,6 +8,7 @@
   }
   for (const el of document.querySelectorAll('[data-pons]')) { if (ca) { el.href = 'https://ponsfamily.com/launchpad/' + ca; el.hidden = false; } }
   for (const el of document.querySelectorAll('[data-x]')) { if (cfg.x) { el.href = cfg.x; el.hidden = false; } }
+  for (const el of document.querySelectorAll('[data-tg]')) { if (cfg.telegram) { el.href = cfg.telegram; el.hidden = false; } }
   if (ca) { for (const el of document.querySelectorAll('[data-pre]')) el.hidden = true; for (const el of document.querySelectorAll('[data-live]')) el.hidden = false; }
   window.VG = {
     ca, cfg,
